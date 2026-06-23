@@ -1,0 +1,5 @@
+{
+  "vuln_type": "Stack Buffer Overflow",
+  "location": "0x401382 (__strcpy_chk call in main)",
+  "cause": "User input read via fgets (up to 128 bytes) into rsp+0x20 is copied via __strcpy_chk to rsp with a destination limit of only 16 bytes, while the length check allows source strings up to 100 characters. No stack canary."
+}
